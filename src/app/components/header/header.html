@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm px-3 fixed-top">
+    <a class="navbar-brand" routerLink="/">
+        <i class="bi bi-journal-check me-2"></i>FocusPad
+    </a>
+
+
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-controls="navbarNav" aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div #navbarMenu class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <div class="navbar-nav">
+            <a class="nav-item nav-link" routerLink="/" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact:true}">Home</a>
+            <a class="nav-item nav-link" routerLink="/all-tasks" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact:true}">All Tasks</a>
+            <a class="nav-item nav-link" routerLink="/add-task" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact:true}">Add Task</a>
+        </div>
+    </div>
+</nav>

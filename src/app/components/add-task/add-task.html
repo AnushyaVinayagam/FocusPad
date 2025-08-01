@@ -1,0 +1,48 @@
+<div class="add-task-page "[@fadeIn]>
+    <div class="container card shadow p-4 my-5">
+        <h2 class="text-center" [@fadeIn]>Add a new task</h2>
+        <div *ngIf="successMsg" class="alert alert-success alert-dismissible fade show" role="alert" [@successFade]>
+            {{successMsg}} 
+            <button type="button" class="btn-close" (click)="successMsg= ''"></button>
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+            <div class="form-group " [@inputFade]>
+                <label for="title"><i class="bi bi-type m-2"></i>Title</label>
+                <input id="title" placeholder="Enter title" class="form-control" formControlName="title">
+                <small *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+                    class="text-danger">Title is
+                    required!</small>
+            </div>
+
+            <div class="form-group" [@inputFade]>
+                <label for="description"><i class="bi bi-card-text m-2"></i>Description</label>
+                <textarea id="description" placeholder="Enter description" class="form-control"
+                    formControlName="description"></textarea>
+            </div>
+
+            <div class="form-group" [@inputFade]>
+                <label for="dueDate"><i class="bi bi-calendar-event m-2"></i>Due Date</label>
+                <input type="date" id="dueDate" class="form-control" formControlName="dueDate">
+                <small *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched"
+                    class="text-danger">Due
+                    Date is required!</small>
+            </div>
+
+            <div class="form-group" [@inputFade]>
+                <label for="priority"><i class="bi bi-flag m-2"></i>Priority</label>
+                <select id="priority" class="form-control" formControlName="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <small *ngIf="taskForm.get('priority')?.invalid && taskForm.get('priority')?.touched"
+                    class="text-danger">Priority is required!</small>
+            </div>
+
+            <div class="submitButton" [@inputFade]>
+                <button class="btn btn-primary" type="submit" [disabled]="taskForm.invalid" [@bounceOnHover]="buttonState" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">Add Task</button>
+            </div>
+        </form>
+    </div>
+</div>

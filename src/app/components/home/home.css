@@ -1,0 +1,25 @@
+.home{
+    background: linear-gradient(to right,#a1c4fd,#c2e9fb);
+    min-height: 100vh;
+    padding-top:100px;
+}
+
+.btn-primar:hover{
+    background-color: #024d9c;
+    transition:0.3s ease-in-out;
+}
+
+.btn-outline-primary:hover{
+    background-color: #7fb7f3;
+    transition:0.3s ease-in-out;
+}
+
+.btn i{
+    transition: transform 0.2s ease-in-out;
+    display: inline-block;
+}
+
+.btn:hover i{
+    transform: scale(1.3);
+}
+

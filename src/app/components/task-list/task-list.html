@@ -1,0 +1,30 @@
+<div class="task-list-page">
+  <div class="container">
+    <h2 class="text-center mb-4">All your tasks</h2>
+    
+    <div class="text-end mb-3">
+      <select class="form-select w-auto d-inline" [(ngModel)]="filter">
+        <option value="all">All Tasks</option>
+        <option value="finished">Finished Tasks</option>
+        <option value="unfinished">Unfinished Tasks</option>
+      </select>
+    </div>
+
+    <div class="container mt-4">
+      <div class="row justify-content-center">
+        <div class="col-sm-8 col-md-4 d-flex align-items-stretch mb-4" *ngFor="let task of filteredTasks">
+          <app-task-card [task]="task" class="w-100" (markDone)="handleMarkDone($event)"
+            (delete)="handleDelete($event)"></app-task-card>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="tasks.length===0" class="text-center text-muted">
+      <p>No tasks available</p>
+    </div>
+
+    <div *ngIf="successMsg" class="alert alert-info alert-dismissible fade show" role="alert" [@successFade]>
+      {{successMsg}}
+      <button type="button" class="btn-close" (click)="successMsg= ''"></button>
+    </div>
+  </div>
+</div>

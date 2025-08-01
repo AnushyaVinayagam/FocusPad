@@ -1,0 +1,6 @@
+.task-list-page{
+    background: linear-gradient(to right,#a1c4fd,#c2e9fb);
+    min-height: 100vh;
+    padding-top:100px;
+    padding-bottom: 40px;
+}

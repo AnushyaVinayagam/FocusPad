@@ -1,0 +1,17 @@
+<div class="home" [@fadeInContainer]>
+    <div class="container text-center shadow-lg p-5 mt-5 rounded bg-white">
+        <h1 class="display-4 text-primary ">Welcome to FocusPad</h1>
+        <p class="lead mt-4">Your personal task manager</p>
+
+        <div class="mt-4">
+            <a routerLink="/add-task" class="btn btn-primary mx-2" [@bounceButton]="addTaskState" (mouseenter)="onMouseEnter('add')" (mouseleave)="onMouseLeave('add')">
+                <i class="bi bi-plus-circle me-1"></i> Add a new task
+            </a>
+            <a routerLink="/all-tasks" class="btn btn-outline-primary mx-2" [@bounceButton]="viewTaskState" (mouseenter)="onMouseEnter('view')" (mouseleave)="onMouseLeave('view')">
+                <i class="bi bi-card-checklist me-1"></i> View all tasks
+            </a>
+        </div>
+
+        
+    </div>
+</div>
